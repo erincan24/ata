@@ -1,0 +1,8 @@
+{
+  "name": "Erzincan Eğitim Dergisi",
+  "description": "Erzincan İl Millî Eğitim Müdürlüğü ve bağlı okulların sanatsal, bilimsel, sosyal ve sportif öğrenci faaliyetlerini iki bağımsız ajan ve CEO orkestrasyonuyla derleyen 3 aylık çevrilebilir dijital etkinlik dergisi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

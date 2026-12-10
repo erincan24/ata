@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Book spread spine & realistic paper shadow without clutter */
+.book-spread-shadow {
+  box-shadow:
+    0 24px 60px -18px rgba(28, 25, 23, 0.22),
+    0 4px 16px -4px rgba(28, 25, 23, 0.08);
+}
+
+.dark .book-spread-shadow {
+  box-shadow:
+    0 28px 64px -16px rgba(0, 0, 0, 0.65),
+    0 4px 20px -4px rgba(0, 0, 0, 0.4);
+}
+
+.book-gutter-left {
+  background-image: linear-gradient(
+    to left,
+    rgba(28, 25, 23, 0.065) 0%,
+    rgba(28, 25, 23, 0.015) 4%,
+    transparent 12%
+  );
+}
+
+.dark .book-gutter-left {
+  background-image: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.1) 5%,
+    transparent 14%
+  );
+}
+
+.book-gutter-right {
+  background-image: linear-gradient(
+    to right,
+    rgba(28, 25, 23, 0.065) 0%,
+    rgba(28, 25, 23, 0.015) 4%,
+    transparent 12%
+  );
+}
+
+.dark .book-gutter-right {
+  background-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.1) 5%,
+    transparent 14%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
