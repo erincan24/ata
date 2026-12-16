@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Columns2,
+  FileDown,
   Maximize2,
   Moon,
   RotateCcw,
@@ -15,6 +16,7 @@ import {
 } from 'lucide-react';
 import { MagazineArticle, MagazineIssue } from '../types/magazine';
 import { MagazinePageRenderer, MagazinePageSlot } from './MagazinePageRenderer';
+import { PdfExportModal } from './PdfExportModal';
 import {
   FontScaleLevel,
   getSavedFontScale,
@@ -57,6 +59,7 @@ export const FlipbookReader: React.FC<FlipbookReaderProps> = ({
   const [zoomPercent, setZoomPercent] = useState<number>(100);
   const [fontScale, setFontScale] = useState<FontScaleLevel>(() => getSavedFontScale());
   const [flipDirection, setFlipDirection] = useState<1 | -1>(1);
+  const [pdfModalOpen, setPdfModalOpen] = useState(false);
 
   const updateFontScale = (next: FontScaleLevel) => {
     setFontScale(next);
@@ -351,6 +354,17 @@ export const FlipbookReader: React.FC<FlipbookReaderProps> = ({
               </>
             )}
           </button>
+
+          {/* PDF Export */}
+          <button
+            type="button"
+            onClick={() => setPdfModalOpen(true)}
+            aria-label="Dergiyi PDF olarak indir"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-[#0F766E] hover:bg-[#115E59] text-white transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <FileDown className="w-3.5 h-3.5" />
+            PDF İndir
+          </button>
         </div>
       </div>
 
@@ -548,6 +562,15 @@ export const FlipbookReader: React.FC<FlipbookReaderProps> = ({
           </button>
         </div>
       </div>
+
+      <PdfExportModal
+        isOpen={pdfModalOpen}
+        onClose={() => setPdfModalOpen(false)}
+        issue={issue}
+        allSlots={slots}
+        visibleSlots={visibleSlots}
+        fontScale={fontScale}
+      />
     </section>
   );
 };
